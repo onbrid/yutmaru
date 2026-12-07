@@ -9,7 +9,23 @@
 
 ## 데이터 모델
 
-V1은 19개 테이블이며, D01 인증 세션용 V2가 `app_session` 1개 테이블을 추가해 현재 명세는 20개 테이블이다. 방은 여러 경기를 소유하고, 한 경기는 시작 당시의 팀·명단을 보관한다. 모든 시간은 UTC이다. 적용 기준은 InnoDB, utf8mb4, CHECK를 집행하는 MariaDB다. 실제 RDS 엔진 버전은 접속 후 기록한다. V2는 코드와 격리 테스트만 준비되었으며 공유 RDS에는 적용하지 않았다.
+V1은 19개 테이블이며 V2가 `app_session`을 추가한다. 여기에 V3–V11 척사대회·대진·최종 순위 확장이 더해져 **현재 저장소의 마이그레이션 기준은 총 33개 테이블**이다. 아래 기존 컬럼 상세는 V1·V2 기준이다. V3–V11의 전체 컬럼·키·제약은 `server/src/main/resources/db/migration/`의 해당 SQL이 원본 명세이며, 아래 변경 목록은 기능별 추가 범위를 요약한다. 파일이 존재하는 것은 DB 적용을 뜻하지 않는다. 이 문서에서 확인된 공유 RDS 적용 이력은 V1까지이며, V2 이후 버전의 적용 상태는 대상 DB에서 별도 확인해야 한다.
+
+| 버전 | 구현 범위 | 새 테이블 |
+|---|---|---|
+| V1 | 기본 계정·방·팀·기기·경기·명령·다시보기 | 19개 기본 테이블 |
+| V2 | 인증 세션 | `app_session` |
+| V3 | 대회 모집, 참가 신청·중복 요청 방지·이벤트 | `tournament`, `tournament_registration`, `tournament_request_dedup`, `tournament_event` |
+| V4 | 라운드·참가자 진행 상태·1라운드 대전 요청 | `tournament_round`, `tournament_round_participant`, `tournament_challenge` |
+| V5 | 대회 경기 식별 관계 | `tournament_game_identity` |
+| V6 | 게임의 공개 UUID와 대회 게임 매핑 보강 | 신규 테이블 없음; 기존 테이블 변경 |
+| V7 | 경기 결과 원장 및 대회 경기 연결 보강 | `tournament_match_game` |
+| V8 | 토너먼트 대진과 참가 슬롯 | `tournament_bracket_match`, `tournament_bracket_match_slot` |
+| V9 | 대회 종료 상태 확장 | 신규 테이블 없음; 상태 제약 변경 |
+| V10 | 대진 경기와 공개 게임 식별 관계 | `tournament_bracket_game_identity` |
+| V11 | 최종 순위·탈락 사실 | `tournament_final_standing` |
+
+V3–V11을 포함한 관계 요약은 [ERD](윷놀이_ERD.md)의 척사대회 영역을 참고한다. 마이그레이션은 명시적으로 승인된 격리 테스트 DB에서 버전 순서대로 검증하며, 로컬 `local` 프로필은 이를 자동 적용하지 않는다.
 
 ### app_user · 회원 프로필
 
@@ -399,7 +415,7 @@ V1은 19개 테이블이며, D01 인증 세션용 V2가 `app_session` 1개 테�
 
 ## 테스트 RDS 적용·검수 절차
 
-개발용 접속과 운영 접속은 분리한다. 먼저 테스트 엔드포인트에서 SELECT VERSION(), DATABASE(), @@session.time_zone, @@sql_mode 를 기록하고 세션 시간대를 UTC로 설정한다. V1은 C05에서 공유 스키마에 적용·검증했다. 인증 세션 V2는 구현 및 격리 MariaDB 검증만 완료했으며 공유 RDS 적용은 별도 범위 승인 전까지 실행하지 않는다. 빈 테스트 스키마에만 승인된 Flyway 목표 버전을 적용하고 기존 스키마에 덮어 적용하지 않는다. MariaDB DDL은 문장 단위 적용이므로 중간 실패 시 빈 시험 스키마를 다시 준비한 후 원인을 수정한다.
+개발용 접속과 운영 접속은 분리한다. 먼저 테스트 엔드포인트에서 SELECT VERSION(), DATABASE(), @@session.time_zone, @@sql_mode 를 기록하고 세션 시간대를 UTC로 설정한다. V1은 C05에서 공유 스키마에 적용·검증했다. V2는 구현 및 격리 MariaDB 검증 이력이 있으며 공유 RDS 적용은 별도 범위 승인 전까지 하지 않는다. V3–V11은 척사대회용 마이그레이션 파일과 격리 검증 코드가 저장소에 있지만, 이 문서는 대상 DB 적용 증거를 갖고 있지 않다. 빈 테스트 스키마에만 승인된 Flyway 목표 버전을 적용하고 기존 스키마에 덮어 적용하지 않는다. MariaDB DDL은 문장 단위 적용이므로 중간 실패 시 빈 시험 스키마를 다시 준비한 후 원인을 수정한다.
 
 | 시험 | 기대 결과 |
 |---|---|

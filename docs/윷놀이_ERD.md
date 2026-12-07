@@ -50,6 +50,37 @@ erDiagram
     room |o--o{ tv_pair : "room_id"
 ```
 
+## 척사대회 모집·라운드·대진·순위 (V3–V11)
+
+```mermaid
+erDiagram
+    direction TB
+    tournament ||--o{ tournament_registration : "tournament_id"
+    tournament ||--o{ tournament_event : "tournament_id"
+    tournament ||--o{ tournament_request_dedup : "tournament_id"
+    tournament ||--o{ tournament_round : "tournament_id"
+    tournament_registration ||--o{ tournament_round_participant : "registration_id"
+    tournament_round ||--o{ tournament_round_participant : "round_no"
+    tournament_round ||--o{ tournament_challenge : "round_no"
+    tournament_registration ||--o{ tournament_challenge : "challenger/opponent"
+    tournament_round ||--o{ tournament_match_game : "round_no"
+    tournament_registration ||--o{ tournament_match_game : "winner/loser"
+    tournament_challenge ||--o| tournament_match_game : "challenge_id"
+    tournament_game_identity ||--o| tournament_match_game : "challenge_id/public_game_id"
+    game_match ||--o| tournament_match_game : "game_id/public_game_id"
+    tournament_round ||--o{ tournament_bracket_match : "round_no"
+    tournament_bracket_match ||--o{ tournament_bracket_match_slot : "match_id"
+    tournament_registration ||--o{ tournament_bracket_match_slot : "registration_id"
+    tournament_bracket_match ||--o| tournament_bracket_game_identity : "bracket_match_id"
+    game_match ||--o{ tournament_game_identity : "game_id"
+    tournament_challenge ||--o| tournament_game_identity : "challenge_id"
+    game_match ||--o| tournament_bracket_game_identity : "game_id"
+    tournament_registration ||--o{ tournament_final_standing : "registration_id"
+    tournament_bracket_match ||--o{ tournament_final_standing : "elimination_match_id"
+```
+
+이 영역의 실제 복합 FK와 컬럼은 `server/src/main/resources/db/migration/V3__tournament_recruitment.sql`부터 V11까지의 마이그레이션을 기준으로 한다. V6와 V9는 기존 테이블을 변경하고, 나머지 V3–V11 단계는 대회·게임 연결 테이블을 추가한다. 자세한 버전별 테이블 목록은 [DB 컬럼 명세](윷놀이_DB_컬럼명세서.md)를 참고한다.
+
 ## 읽는 예
 
 room 1개에서 game_match 여러 판을 만든다. 팀별 자리, 팀장 소속 및 승인 단말기는 같은 방 안의 복합 FK로 제한한다. match_event의 turn_owner와 acted_by는 같은 판의 서로 다른 역할이다. match_queue는 user_id가 PK이므로 회원 한 명당 대기는 최대 한 건이다.

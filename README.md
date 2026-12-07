@@ -13,6 +13,14 @@ DB 라이브러리는 RDS 연동 단계에서 추가합니다. 현재 로컬 판
 
 버전 호환 기준: [Angular 버전 호환표](https://angular.dev/reference/versions), [Spring Boot 시스템 요구사항](https://docs.spring.io/spring-boot/system-requirements.html), [MyBatis Spring Boot Starter](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/), [MariaDB Connector/J](https://mariadb.com/docs/connectors/mariadb-connector-j/about-mariadb-connector-j), [Flyway MariaDB 지원](https://documentation.red-gate.com/flyway/reference/database-driver-reference/mariadb).
 
+## 게임 모드
+
+메인 랜딩 화면에서 **사람과 함께하는 팀전**, **컴퓨터와 대결**, **척사대회**를 선택합니다. 팀전과 컴퓨터 대결은 경기 준비 화면에서 팀·참가자와 윷말 수를 정한 뒤 윷판을 엽니다.
+
+척사대회는 진행자가 대회를 만들고 참가 정원과 규칙을 정한 다음 참가 링크/QR을 공유합니다. 참가자는 각자 링크로 들어와 참가 신청을 하고, 정원이 차면 신청을 받지 않습니다. 진행자가 참가를 확정하고 1라운드를 시작하면 참가자는 대기 풀에서 대전을 신청하고 상대가 수락한 뒤 1:1 경기를 진행합니다. 3승을 얻은 참가자는 2라운드로 진출합니다. 진출 인원 목표 달성 또는 관리자의 종료 요청 뒤에는 이미 승인된 경기를 끝까지 반영하고, 이후 대진표 토너먼트와 부전승, 준결승, 1·2위전 및 3·4위전으로 최종 순위를 정합니다.
+
+척사대회 화면과 기능의 검증 범위는 [척사대회 구현 계획서](docs/척사대회_구현계획서.md)를, DB 테이블 및 마이그레이션 기준은 [DB 컬럼 명세](docs/윷놀이_DB_컬럼명세서.md)를 참고하세요. 로컬 Docker 기본 `local` 프로필은 인메모리 저장을 사용하므로 서버를 재시작하거나 컨테이너를 재생성하면 진행 중인 대회와 경기 상태가 유지되지 않습니다.
+
 ## 외부 설정
 
 DB와 OAuth 값은 `.env.example`의 이름을 기준으로 프로젝트 스크립트가 로컬 프로세스 환경에 주입합니다. 실제 비밀번호와 시크릿은 저장소 파일에 기록하지 마세요. 이 프로젝트는 테스트와 운영에서 하나의 MariaDB 스키마를 공유합니다. 앱의 일반 `db` 프로필 시작은 Flyway를 실행하지 않습니다. 스키마 변경은 명시적 Flyway 마이그레이션 명령으로만 적용하며, 현재 공유 RDS 전용 러너는 V1을 대상으로 지정해 이후 버전(V2 포함)을 적용하지 않습니다. 대상 스키마와 권한을 확인한 뒤 해당 명령을 사용해야 합니다.
