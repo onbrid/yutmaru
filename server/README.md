@@ -1,4 +1,4 @@
-# Yutmaru server (local in-memory MVP)
+# Yutmaru server (local game and tournament API)
 
 Java 17 / Spring Boot 4.2.0 / Maven. The default `local` profile has persistence disabled and requires no database configuration. All games are lost on server restart; this API is intended for local play and frontend integration. The `db` profile uses MyBatis Spring Boot Starter 4.0.0, MariaDB Connector/J 4.0.0, and Flyway 12.11.0's `flyway-mysql` module.
 
@@ -83,7 +83,7 @@ Current C03 verification (2026-11-26, Java 17 / Spring Boot 4.2.0): `mvn -Dtest=
 
 ## HTTP contract
 
-Base URL: `http://localhost:8080/api/games`
+Game base URL: `http://localhost:8080/api/games`
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -111,6 +111,40 @@ Create body:
 
 Forward move candidates include `pieceId`, `from` (`-1` means waiting), `destination` (`0` is the board start square; `finishes` distinguishes a completed piece). A move captures all opposing pieces on the landing square; a capture grants another throw and preserves unspent results. YUT/MO also grant another throw. Once the thrower stops and all stored results are used, the next team and that team's next participant become active. The last team still unfinished after the first team completes is assigned the final rank and the game ends.
 
-The back-do candidate API is intentionally small: the no-own-piece policy provides its configured single destination. Historical route selection from 22, alternative reverse routes for stacked pieces, and repeat-back-do choices after returning to 00 need richer per-piece path state and are not completely represented yet. Requests with an unsupported 22 reverse history return a client error instead of guessing.
+Back-do candidates use each piece's recorded path. At route junctions such as 22 and the start square, the API can return multiple legal reverse destinations; the caller selects one of those candidates. When no team piece is on the board, the configured `noPiecesPolicy` determines whether to spend the result or place a piece.
 
-All endpoints are unauthenticated and game state is mutable process memory. Do not expose this prototype to the public internet or use it as durable/multi-device game storage without adding identity, concurrency/version checks, persistence, and access control.
+## Tournament HTTP contract
+
+Base URL: `http://localhost:8080/api/tournaments`. The Angular tournament application and manager use capability-based access; management mutations also enforce the server's CSRF contract. Do not put capabilities in URLs or logs. The route surface is defined by `TournamentController`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/tournaments` | Create a tournament and manager capability |
+| GET | `/api/tournaments/{id}/public` | Read public recruitment/progress state |
+| GET | `/api/tournaments/{id}/bracket` | Read participant-facing bracket state |
+| GET | `/api/tournaments/{id}/manager/bracket` | Read manager bracket state |
+| POST | `/api/tournaments/{id}/registrations` | Apply to join the tournament |
+| GET | `/api/tournaments/{id}/registrations/me` | Read the current participant's application |
+| GET | `/api/tournaments/{id}/registrations` | List applications for the manager |
+| POST | `/api/tournaments/{id}/registrations/{registrationId}/approve` | Approve an application |
+| POST | `/api/tournaments/{id}/registrations/{registrationId}/reject` | Reject an application |
+| POST | `/api/tournaments/{id}/registrations/{registrationId}/remove` | Remove an approved participant before bracket lock |
+| POST | `/api/tournaments/{id}/registrations/withdraw` | Withdraw own application |
+| POST | `/api/tournaments/{id}/registrations/reapply` | Reapply with a new participant capability |
+| POST | `/api/tournaments/{id}/close-registration` / `reopen-registration` | Close or reopen recruitment |
+| POST | `/api/tournaments/{id}/rounds/1/start` | Start the three-win challenge league |
+| GET | `/api/tournaments/{id}/rounds/1/waiting-pool` | Read available participants and challenge state |
+| POST | `/api/tournaments/{id}/rounds/1/challenges` | Request a 1:1 match |
+| POST | `/api/tournaments/{id}/rounds/1/challenges/{challengeId}/accept` | Accept the opponent's request |
+| POST | `/api/tournaments/{id}/rounds/1/close` / `finalize` | Stop new challenges, drain active matches, finalize qualification |
+| POST | `/api/tournaments/{id}/rounds/2/bracket` | Create the first knockout bracket |
+| POST | `/api/tournaments/{id}/rounds/{roundNo}/next-bracket` | Create a later-round bracket, including byes |
+| POST | `/api/tournaments/{id}/rounds/{roundNo}/semifinal-follow-ups` | Create the 1st/2nd and 3rd/4th place matches |
+| POST | `/api/tournaments/{id}/rounds/{roundNo}/matches/{matchId}/game` | Create or recover the match's 1:1 game |
+| POST | `/api/tournaments/{id}/rounds/{roundNo}/matches/{matchId}/join` | Join the assigned game |
+| POST | `/api/tournaments/{id}/rounds/{roundNo}/matches/{matchId}/result` | Record the completed match result |
+| GET | `/api/tournaments/{id}/rounds/1/standings` | Read first-round wins and qualification state |
+
+The implementation details and state transitions live in `TournamentService`; persistence schema changes are Flyway V3–V11. This local profile still uses in-memory repositories, so tournament state is not durable across server restarts. The migration files describe the database-backed schema path; they are not evidence that those migrations have been applied to a shared or production database.
+
+The game endpoints do not require login and game/tournament state in the default `local` profile is mutable process memory. Tournament operations use capability credentials and CSRF checks as described above. Do not treat the local profile as durable storage or a production access-control boundary.
