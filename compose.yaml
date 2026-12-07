@@ -1,0 +1,26 @@
+name: yutmaru-local
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    expose:
+      - "8080"
+    init: true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - server
+    environment:
+      YUTMARU_PUBLIC_BASE_URL: "${YUTMARU_PUBLIC_BASE_URL:-}"
+    ports:
+      - "${YUTMARU_WEB_BIND_ADDRESS:-0.0.0.0}:${YUTMARU_WEB_PORT:-8088}:80"
+    init: true
+    restart: unless-stopped

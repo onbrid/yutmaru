@@ -1,0 +1,218 @@
+<main class="tournament-manager-page">
+  <section class="manager-shell" aria-labelledby="manager-title">
+    <header class="manager-header">
+      <div><span class="manager-eyebrow">CHUCKSA TOURNAMENT</span><h1 id="manager-title">{{ tournament ? tournament.title : '척사대회 운영' }}</h1></div>
+      <button class="icon-button" type="button" (click)="exit()" aria-label="경기 준비 화면으로">×</button>
+    </header>
+
+    @if (initialCreate && !tournamentId) {
+      <p class="manager-intro">참가 링크를 공유해 신청을 받고, 참가자를 승인해 대회를 준비해요.</p>
+      <form class="create-form" (ngSubmit)="create()" #createForm="ngForm">
+        <nav class="create-section-nav" aria-label="대회 생성 입력 단계">
+          <button type="button" class="create-section-tab" [class.active]="createSection === 'basic'" [attr.aria-pressed]="createSection === 'basic'" (click)="createSection = 'basic'">대회 기본</button>
+          <button type="button" class="create-section-tab" [class.active]="createSection === 'rules'" [attr.aria-pressed]="createSection === 'rules'" (click)="createSection = 'rules'">윷놀이 규칙</button>
+        </nav>
+
+        <div class="create-section-view" [hidden]="createSection !== 'basic'">
+        <div class="field-grid">
+          <label class="field full-field">대회명
+            <input name="title" [(ngModel)]="title" maxlength="80" required autocomplete="off" placeholder="예: 우리 동네 척사대회">
+            <small>1~80자</small>
+          </label>
+          <label class="field">참가 정원
+            <input name="capacity" type="number" [(ngModel)]="capacity" min="2" max="128" step="1" required>
+            <small>2~128명 · 참가 신청을 포함한 정원</small>
+          </label>
+          <fieldset class="field approval-field"><legend>신청 승인 방식</legend>
+            <label><input type="radio" name="approvalMode" value="ORGANIZER" [(ngModel)]="approvalMode"><span><b>진행자 승인</b><small>명단을 확인한 뒤 참가를 확정해요</small></span></label>
+            <label><input type="radio" name="approvalMode" value="IMMEDIATE" [(ngModel)]="approvalMode"><span><b>즉시 확정</b><small>정원 안에서 신청과 동시에 확정해요</small></span></label>
+          </fieldset>
+        </div>
+        </div>
+
+        <div class="create-section-view" [hidden]="createSection !== 'rules'">
+        <section class="rules-card" aria-labelledby="rules-title">
+          <div class="section-heading"><span class="heading-icon" aria-hidden="true">♟</span><div><h2 id="rules-title">윷놀이 규칙</h2><p>대회 전체 경기에서 함께 사용할 규칙이에요.</p></div></div>
+          <div class="piece-count"><span>팀별 말 개수</span><div role="group" aria-label="팀별 말 개수">
+            @for (count of [2, 3, 4]; track count) { <button type="button" [class.selected]="piecesPerTeam === count" [attr.aria-pressed]="piecesPerTeam === count" (click)="setPieceCount(count)">{{ count }}개</button> }
+          </div></div>
+          <label class="toggle-row"><span><b>팀 순서 정하기</b><small>본 경기 전에 팀 순서를 정해요</small></span><input type="checkbox" name="determineTeamOrder" [(ngModel)]="determineTeamOrder"></label>
+          <label class="toggle-row"><span><b>빽도 사용</b><small>윷가락 한 개가 뒤집히면 빽도로 처리해요</small></span><input type="checkbox" name="backDoEnabled" [(ngModel)]="backDoEnabled"></label>
+          <label class="select-row"><span>판 위에 우리 말이 없을 때</span><select name="noPiecesPolicy" [(ngModel)]="noPiecesPolicy"><option value="PLACE_FIRST">첫 칸에 말 놓기</option><option value="SPEND_ONLY">윷 결과만 소비</option><option value="PLACE_LAST_OUTER">바깥길 마지막 칸에 놓기</option></select></label>
+          <label class="select-row" [class.muted]="!backDoEnabled"><span>출발점에서 다시 빽도</span><select name="startBackDoPolicy" [(ngModel)]="startBackDoPolicy" [disabled]="!backDoEnabled"><option value="LAST_BEFORE_START">바깥길 마지막 칸</option><option value="FIRST_SQUARE">첫 칸</option></select></label>
+        </section>
+        </div>
+
+        @if (errorMessage) { <p class="manager-error" role="alert">{{ errorMessage }}</p> }
+        <div class="create-footer"><p>진행자 관리 코드를 잃으면 복구할 수 없어요.<br><b>관리 링크를 안전한 곳에 별도로 보관해 주세요.</b></p><button class="primary-button" type="submit" [disabled]="creating || !createForm.valid">{{ creating ? '대회 만드는 중…' : '척사대회 만들기' }} <span aria-hidden="true">↗</span></button></div>
+      </form>
+    } @else if (accessLost && !tournament) {
+      <section class="lost-access" role="alert"><span class="lost-icon">!</span><h2>진행자 관리 권한이 없어요</h2><p>{{ errorMessage || '이 기기에 저장된 관리 코드가 없습니다. 진행자 관리 링크를 다시 열어 주세요.' }}</p><div class="irrecoverable-note"><b>관리 코드를 잃어버리면 복구할 수 없습니다.</b><span>기존 대회 관리는 불가능하며, 새 대회를 만들어야 합니다.</span></div><button type="button" class="secondary-button" (click)="exit()">경기 준비로 돌아가기</button></section>
+    } @else {
+      @if (loading && !tournament) { <div class="loading-panel" role="status">대회 현황을 불러오고 있어요…</div> }
+      @if (tournament) {
+        <nav class="manager-nav" aria-label="대회 운영 화면">
+          <button type="button" class="manager-tab" [class.active]="activeTab === 'overview'" [attr.aria-pressed]="activeTab === 'overview'" (click)="selectTab('overview')">현황·모집</button>
+          <button type="button" class="manager-tab" [class.active]="activeTab === 'roster'" [attr.aria-pressed]="activeTab === 'roster'" (click)="selectTab('roster')">참가자 명단</button>
+          <button type="button" class="manager-tab" [class.active]="activeTab === 'round-one'" [attr.aria-pressed]="activeTab === 'round-one'" (click)="selectTab('round-one')">1라운드</button>
+          <button type="button" class="manager-tab" [class.active]="activeTab === 'bracket'" [attr.aria-pressed]="activeTab === 'bracket'" (click)="selectTab('bracket')">토너먼트 대진</button>
+        </nav>
+
+        <div class="manager-view" [hidden]="activeTab !== 'overview'">
+        <div class="summary-card">
+          <div class="summary-title"><span class="status-chip" [class.closed]="tournament.status !== 'RECRUITING'">{{ tournament.status === 'CANCELLED' ? '취소됨' : tournament.status === 'COMPLETED' ? '대회 완료' : tournament.status === 'RECRUITING' ? '모집 중' : tournament.manuallyClosed ? '모집 마감' : '정원 마감' }}</span><button class="refresh-button" type="button" (click)="refresh()" [disabled]="loading" aria-label="대회 현황 새로고침">↻</button></div>
+          <div class="summary-numbers"><div><strong>{{ reservedCount }}<small> / {{ tournament.capacity }}</small></strong><span>신청 인원</span></div><div><strong>{{ tournament.confirmedCount }}</strong><span>참가 확정</span></div><div><strong>{{ tournament.pendingCount }}</strong><span>승인 대기</span></div><div><strong>{{ remainingSeats }}</strong><span>남은 자리</span></div></div>
+          <div class="summary-track" role="progressbar" [attr.aria-valuenow]="reservedCount" aria-valuemin="0" [attr.aria-valuemax]="tournament.capacity" aria-label="참가 정원 사용 현황"><span [style.width.%]="tournament.capacity ? reservedCount / tournament.capacity * 100 : 0"></span></div>
+          <div class="link-actions"><div class="link-card public-link"><span class="link-icon" aria-hidden="true">↗</span><div><b>참가 신청 링크</b><small>참가자에게 공유 · 관리 권한 없음</small></div><button type="button" (click)="copyLink('public')">{{ copied === 'public' ? '복사됨' : '링크 복사' }}</button>@if (publicQrDataUrl) { <figure class="public-link-qr"><img [src]="publicQrDataUrl" alt="대회 참가 신청 링크 QR 코드"><figcaption>휴대폰 카메라로 스캔해 참가 신청</figcaption></figure> } @else if (publicQrFailed) { <p class="qr-error" role="status">QR을 만들지 못했어요. 참가 링크를 복사해 공유해 주세요.</p> }</div><div class="link-card manager-link"><span class="link-icon" aria-hidden="true">♙</span><div><b>진행자 관리 링크</b><small>관리 권한 포함 · 신뢰하는 기기에만 공유</small></div><button type="button" (click)="copyLink('manager')">{{ copied === 'manager' ? '복사됨' : '관리 링크 복사' }}</button></div></div>
+        </div>
+
+        <section class="operations" aria-label="모집 운영">
+          <div class="operations-heading"><div><span class="manager-eyebrow">RECRUITMENT CONTROL</span><h2>모집 운영</h2></div></div>
+          @if (tournament.status === 'RECRUITING' || tournament.status === 'REGISTRATION_CLOSED') {
+            <div class="operation-buttons"><button type="button" class="secondary-button" (click)="changeRecruitment()" [disabled]="acting || (!tournament.manuallyClosed && tournament.status !== 'RECRUITING')">{{ tournament.manuallyClosed ? '모집 다시 열기' : '모집 마감' }}</button><button type="button" class="cancel-button" (click)="beginCancel()" [disabled]="acting">대회 취소</button></div>
+          }
+          @if (cancelConfirmation && tournament.status !== 'CANCELLED') {
+            <form class="cancel-form" (ngSubmit)="cancelTournament()"><label for="cancel-reason">대회 취소 사유</label><div><input id="cancel-reason" name="cancelReason" [(ngModel)]="cancelReason" maxlength="300" required placeholder="취소 사유를 입력해 주세요"><button type="submit" [disabled]="acting || !cancelReason.trim()">취소 확정</button><button type="button" class="quiet-button" (click)="abortCancel()" [disabled]="acting">돌아가기</button></div></form>
+          }
+        </section>
+        @if (noticeMessage) { <p class="manager-notice" role="status">{{ noticeMessage }}</p> }
+        @if (errorMessage) { <p class="manager-error" role="alert">{{ errorMessage }} <button type="button" (click)="refresh()" [disabled]="loading">현황 새로고침</button></p> }
+        <p class="credential-warning"><b>관리 링크는 진행자 권한을 포함합니다.</b><span>이 기기의 브라우저 저장소에서 관리 코드를 잃으면 복구할 수 없어요. 별도 보관하고 신뢰하는 기기에만 공유해 주세요.</span></p>
+        </div>
+
+        <div class="manager-view" [hidden]="activeTab !== 'roster'">
+        <section class="roster-section" aria-labelledby="roster-title">
+          <div class="roster-heading"><div><span class="manager-eyebrow">REGISTRATION</span><h2 id="roster-title">참가자 명단 <span>{{ registrations.length }}</span></h2></div><span class="approval-label">{{ tournament.approvalMode === 'ORGANIZER' ? '진행자 승인' : '즉시 확정' }}</span></div>
+          @if (!registrations.length && !loading) { <div class="empty-roster"><span aria-hidden="true">♙</span><b>아직 신청자가 없어요</b><small>참가 링크를 공유해 신청을 받아 보세요.</small></div> }
+          <div class="registration-list">
+            @for (registration of pageRegistrations; track trackRegistration($index, registration)) {
+              <article class="registration-card">
+                <span class="participant-number">{{ registration.participantNumber }}</span><div class="participant-details"><strong>{{ registration.displayName }}</strong><small>{{ registration.appliedAt | date:'yyyy.MM.dd HH:mm' }}</small>@if (registration.rejectionReason) { <small class="reason-text">거절 사유 · {{ registration.rejectionReason }}</small> }</div><span class="registration-status" [class]="'registration-status ' + registration.status.toLowerCase()">{{ statusLabel(registration.status) }}</span>
+                @if (registration.status === 'PENDING' || registration.status === 'CONFIRMED') {
+                  <div class="row-actions">
+                    @if (registration.status === 'PENDING' && tournament.approvalMode === 'ORGANIZER') { <button type="button" class="approve-button" (click)="approve(registration)" [disabled]="acting || tournament.status === 'CANCELLED'">승인</button><button type="button" class="quiet-button" (click)="beginReasonAction(registration, 'reject')" [disabled]="acting || tournament.status === 'CANCELLED'">거절</button> }
+                    <button type="button" class="quiet-button remove-button" (click)="beginReasonAction(registration, 'remove')" [disabled]="acting || tournament.status === 'CANCELLED'">제외</button>
+                  </div>
+                }
+                @if (actionRegistrationId === registration.id && actionType) {
+                  <form class="reason-form" (ngSubmit)="submitReasonAction()"><label [for]="'reason-' + registration.id">{{ actionType === 'reject' ? '거절 사유' : '제외 사유' }}</label><div><input [id]="'reason-' + registration.id" name="actionReason" [(ngModel)]="actionReason" maxlength="300" required placeholder="사유를 입력해 주세요"><button type="submit" [disabled]="acting || tournament.status === 'CANCELLED' || !actionReason.trim()">{{ acting ? '처리 중…' : '확인' }}</button><button type="button" class="quiet-button" (click)="cancelReasonAction()" [disabled]="acting">취소</button></div></form>
+                }
+              </article>
+            }
+          </div>
+          @if (registrations.length > registrationPageSize) { <div class="manager-pagination" aria-label="참가자 명단 페이지 이동"><button type="button" (click)="previousPage('registration')" [disabled]="registrationPage === 0">이전</button><span>{{ registrationPage + 1 }} / {{ registrationPageCount }}</span><button type="button" (click)="nextPage('registration')" [disabled]="registrationPage + 1 >= registrationPageCount">다음</button></div> }
+        </section>
+        @if (noticeMessage) { <p class="manager-notice" role="status">{{ noticeMessage }}</p> }
+        @if (errorMessage) { <p class="manager-error" role="alert">{{ errorMessage }} <button type="button" (click)="refresh()" [disabled]="loading">현황 새로고침</button></p> }
+        </div>
+
+        <div class="manager-view" [hidden]="activeTab !== 'round-one'">
+
+        @if (tournament.status === 'REGISTRATION_CLOSED' || tournament.status === 'COMPLETED') {
+          <section class="round-one-panel" aria-labelledby="round-one-title">
+            <div class="round-panel-heading"><div><span class="manager-eyebrow">ROUND 01 · RANDOM LEAGUE</span><h2 id="round-one-title">1라운드 운영</h2></div><button type="button" class="refresh-button" (click)="refreshRoundOne()" [disabled]="roundLoading" aria-label="1라운드 현황 새로고침">↻</button></div>
+            @if (roundOne) {
+              <div class="round-status" [class.draining]="roundOne.round.status === 'CLOSING'" [class.finished]="roundOne.round.status === 'CLOSED'">
+                <strong>{{ roundOne.round.status === 'ACTIVE' ? '대전 진행 중' : roundOne.round.status === 'CLOSING' ? '진행 중 대전 마무리 중' : roundOne.round.status === 'CLOSED' ? '1라운드 종료' : '시작 대기' }}</strong>
+                <span>{{ roundOne.round.targetQualifiers }}명 진출 · 마감 {{ roundOne.round.deadlineAt | date:'yyyy.MM.dd HH:mm' }}</span>
+                @if (roundOne.round.status === 'CLOSING') { <p>{{ qualifiedCount >= roundOne.round.targetQualifiers ? '진출 목표 달성으로' : '마감 시각 종료 요청으로' }} 새 대전 신청이 닫혔습니다. 이미 승인된 <b>{{ roundOne.activeChallengeCount }}</b>건이 모두 끝난 뒤 승수를 반영하고 라운드를 종료합니다.</p> }
+                @if (roundOne.round.status === 'ACTIVE' && qualifiedCount >= roundOne.round.targetQualifiers) { <p>진출 목표에 도달해 신규 대전은 종료 단계로 전환됩니다. 진행 중 대전 결과까지 반영합니다.</p> }
+              </div>
+              <div class="round-metrics" aria-label="1라운드 집계"><div><b>{{ qualifiedCount }}</b><span>진출 확정</span></div><div><b>{{ waitingCount }}</b><span>대기</span></div><div><b>{{ activeParticipantsCount }}</b><span>대전 중</span></div><div><b>{{ roundOne.activeChallengeCount }}</b><span>마무리할 대전</span></div></div>
+              <div class="round-standings">
+                @for (participant of pageRoundParticipants; track trackRoundParticipant($index, participant)) {
+                  <article class="standing-row"><span class="standing-number">{{ participant.participantNumber }}</span><strong>{{ participant.displayName }}</strong><b class="standing-wins">{{ participant.wins }}승</b><span class="activity-chip" [class.qualified]="participant.state === 'QUALIFIED'" [class.active]="participant.activityState === 'MATCH_ACTIVE'">{{ participant.state === 'QUALIFIED' ? '진출' : participant.activityState === 'MATCH_ACTIVE' ? '대진 중' : participant.activityState === 'CHALLENGE_PENDING' ? '신청 응답 대기' : participant.state === 'ELIMINATED' ? '탈락' : participant.activityState === 'WAITING' ? '대기' : participant.activityState }}</span></article>
+                }
+              </div>
+              @if (roundOne.participants.length > roundParticipantPageSize) { <div class="manager-pagination" aria-label="진출자 및 참가자 페이지 이동"><button type="button" (click)="previousPage('round')" [disabled]="roundParticipantPage === 0">이전</button><span>{{ roundParticipantPage + 1 }} / {{ roundParticipantPageCount }}</span><button type="button" (click)="nextPage('round')" [disabled]="roundParticipantPage + 1 >= roundParticipantPageCount">다음</button></div> }
+              @if (roundOne.round.status === 'ACTIVE' && isRoundDeadlinePassed) {
+                <div class="round-actions"><p>마감 시각이 지났습니다. 종료를 요청하면 승인된 대전을 끝까지 반영한 뒤 남은 참가자를 정리합니다.</p><button type="button" class="secondary-button" (click)="closeFirstRound()" [disabled]="acting">{{ acting ? '마감 처리 중…' : '1라운드 종료 요청' }}</button></div>
+              } @else if (tournament.status === 'COMPLETED') {
+                <div class="round-actions next-stage"><b>대회 결과가 확정됐습니다.</b><p>1라운드 결과 확정이 완료된 상태입니다.</p></div>
+              } @else if (roundOne.round.status === 'CLOSED' && qualifiedCount <= 1) {
+                <div class="round-actions"><p>{{ qualifiedCount === 1 ? '진출자가 1명이라 우승자로 확정할 수 있습니다.' : '진출자가 없어 1라운드를 종료하고 결과를 확정할 수 있습니다.' }}</p><button type="button" class="primary-button" (click)="finalizeFirstRound()" [disabled]="acting">{{ acting ? '확정 중…' : '대회 결과 확정' }}</button></div>
+              } @else if (roundOne.round.status === 'CLOSED') {
+                <div class="round-actions next-stage"><b>{{ qualifiedCount }}명이 다음 토너먼트 단계로 진출했습니다.</b>
+                  @if (canCreateInitialBracket) {
+                    <p>진출자를 대상으로 2라운드 대진을 생성하세요.</p>
+                    <button type="button" class="primary-button" (click)="createInitialBracket()" [disabled]="acting">{{ acting ? '대진 생성 중…' : '2라운드 대진 생성' }}</button>
+                  } @else if (bracketErrorMessage) {
+                    <p class="bracket-dependency" role="alert">{{ bracketErrorMessage }} <button type="button" (click)="refreshManagerBracket()" [disabled]="bracketLoading">대진 새로고침</button></p>
+                  } @else if (bracketLoading || !bracketSnapshotInitialized) {
+                    <p class="bracket-dependency" role="status">저장된 대진을 확인하고 있어요…</p>
+                  }
+                </div>
+              }
+            } @else if (canStartRoundOne) {
+              <p class="round-guidance">참가 모집이 마감됐습니다. 진출 목표와 대전 마감 시각을 정해 무작위 리그전을 시작하세요. 참가자는 대기자끼리 대전을 신청하고 승인을 받아 경기를 진행합니다.</p>
+              <div class="round-start-fields"><label>다음 라운드 진출 인원<input type="number" min="1" [max]="tournament.confirmedCount" step="1" [(ngModel)]="targetQualifiers" name="targetQualifiers"><small>참가 확정 {{ tournament.confirmedCount }}명 · 목표 승수 3승</small></label><label>1라운드 마감 시각<input type="datetime-local" [(ngModel)]="roundDeadlineLocal" name="roundDeadlineLocal" required><small>마감 후에도 승인된 경기는 끝까지 반영합니다.</small></label></div>
+              <button type="button" class="primary-button round-start-button" (click)="startFirstRound()" [disabled]="acting">{{ acting ? '라운드 시작 중…' : '1라운드 시작' }} <span aria-hidden="true">↗</span></button>
+            } @else if (!roundLoading) {
+              <div class="empty-roster"><b>1라운드를 시작할 수 없어요</b><small>{{ tournament.pendingCount > 0 ? '남은 신청을 먼저 승인하거나 거절해 주세요.' : '참가 확정자가 2명 이상인지 확인해 주세요.' }}</small></div>
+            }
+            @if (roundLoading && !roundOne) { <p class="round-loading" role="status">1라운드 상태를 확인하고 있어요…</p> }
+          </section>
+        }
+        @if (noticeMessage) { <p class="manager-notice" role="status">{{ noticeMessage }}</p> }
+        @if (errorMessage) { <p class="manager-error" role="alert">{{ errorMessage }} <button type="button" (click)="refresh()" [disabled]="loading">현황 새로고침</button></p> }
+        </div>
+
+        <div class="manager-view" [hidden]="activeTab !== 'bracket'">
+        @if (bracketRounds.length > 0) {
+          <section class="bracket-panel" aria-labelledby="bracket-title">
+            <div class="round-panel-heading"><div><span class="manager-eyebrow">KNOCKOUT · BRACKET</span><h2 id="bracket-title">토너먼트 대진</h2></div></div>
+            @if (bracketLoading) { <p class="round-loading" role="status">경기 결과와 대진 현황을 새로 확인하고 있어요…</p> }
+            @if (bracketErrorMessage) { <p class="bracket-dependency" role="alert">{{ bracketErrorMessage }} <button type="button" (click)="refreshManagerBracket()" [disabled]="bracketLoading">대진 새로고침</button></p> }
+            @if (currentBracketRound; as round) {
+              @if (bracketRounds.length > 1) { <div class="manager-pagination" aria-label="토너먼트 라운드 이동"><button type="button" (click)="previousPage('bracket-round')" [disabled]="bracketRoundPage === 0">이전 라운드</button><span>{{ bracketRoundPage + 1 }} / {{ bracketRounds.length }}</span><button type="button" (click)="nextPage('bracket-round')" [disabled]="bracketRoundPage + 1 >= bracketRounds.length">다음 라운드</button></div> }
+              <section class="bracket-round" [attr.aria-label]="bracketRoundTitle(round.type)">
+                <header><span class="bracket-round-number">{{ round.roundNo }}R</span><h3>{{ bracketRoundTitle(round.type) }}</h3><span class="bracket-round-state">{{ round.status === 'CLOSED' ? '종료' : round.status === 'ACTIVE' ? '진행 중' : '대진 확정' }}</span></header>
+                <div class="bracket-matches">
+                  @for (match of pageBracketMatches; track match.matchId) {
+                    <article class="bracket-match" [class.bye-match]="match.status === 'BYE'">
+                      <div class="bracket-match-heading"><span>경기 {{ match.matchOrder }}</span><span class="bracket-match-status" [class.completed]="match.status === 'COMPLETED'" [class.bye]="match.status === 'BYE'">{{ bracketMatchStatus(match.status) }}</span></div>
+                      <div class="bracket-side" [class.match-winner]="match.winnerRegistrationId === match.participantARegistrationId"><span>A</span><b>{{ participantFor(round, match.participantARegistrationId)?.participantNumber ?? '—' }} · {{ participantFor(round, match.participantARegistrationId)?.displayName ?? '부전승' }}</b><em>{{ match.winnerRegistrationId === match.participantARegistrationId ? '승자' : match.loserRegistrationId === match.participantARegistrationId ? '패자' : '' }}</em></div>
+                      <div class="bracket-side" [class.match-winner]="match.winnerRegistrationId === match.participantBRegistrationId"><span>B</span><b>{{ participantFor(round, match.participantBRegistrationId)?.participantNumber ?? '—' }} · {{ participantFor(round, match.participantBRegistrationId)?.displayName ?? '부전승' }}</b><em>{{ match.winnerRegistrationId === match.participantBRegistrationId ? '승자' : match.loserRegistrationId === match.participantBRegistrationId ? '패자' : '' }}</em></div>
+                      @if (match.status === 'SCHEDULED' || match.status === 'ACTIVE') {
+                        <button type="button" class="bracket-game-button" (click)="createOrRecoverMatch(round, match)" [disabled]="acting" [attr.aria-label]="(match.status === 'ACTIVE' ? '경기 복구' : '경기 만들기') + ': 경기 ' + match.matchOrder">
+                          {{ bracketActionMatchId === match.matchId ? '처리 중…' : match.status === 'ACTIVE' ? '경기 복구' : '경기 만들기' }}
+                        </button>
+                      }
+                    </article>
+                  }
+                </div>
+                @if (round.matches.length > bracketMatchPageSize) { <div class="manager-pagination" aria-label="경기 목록 페이지 이동"><button type="button" (click)="previousPage('bracket-match')" [disabled]="bracketMatchPage === 0">이전 경기</button><span>{{ bracketMatchPage + 1 }} / {{ bracketMatchPageCount }}</span><button type="button" (click)="nextPage('bracket-match')" [disabled]="bracketMatchPage + 1 >= bracketMatchPageCount">다음 경기</button></div> }
+                @if (canCreateNextRound(round)) {
+                  <button type="button" class="primary-button bracket-next-button" (click)="createNextRound(round)" [disabled]="acting">
+                    {{ acting ? '다음 대진 생성 중…' : round.type === 'SEMIFINAL' ? '결승·3·4위전 생성' : '다음 라운드 대진 생성' }}
+                  </button>
+                }
+              </section>
+            }
+          </section>
+        }
+        @if (finalStandings.length > 0) {
+          <section class="bracket-panel final-standings-panel" aria-labelledby="manager-final-standings-title">
+            <div class="round-panel-heading"><div><span class="manager-eyebrow">TOURNAMENT · RESULTS</span><h2 id="manager-final-standings-title">최종 결과</h2></div></div>
+            <div class="bracket-matches">
+              @for (standing of pageFinalStandings; track standing.registrationId) {
+                <article class="bracket-match final-standing">
+                  <div class="bracket-match-heading"><span>{{ standing.participantNumber }}번 · {{ standing.displayName }}</span>@if (standing.finalRank !== null) { <span class="bracket-match-status completed">{{ standing.finalRank }}위</span> }</div>
+                  @if (standing.finalRank === null) { <div class="bracket-side"><b>{{ finalStandingSummary(standing) }}</b></div> }
+                </article>
+              }
+            </div>
+            @if (finalStandings.length > finalStandingPageSize) { <div class="manager-pagination" aria-label="최종 결과 페이지 이동"><button type="button" (click)="previousPage('final')" [disabled]="finalStandingPage === 0">이전</button><span>{{ finalStandingPage + 1 }} / {{ finalStandingPageCount }}</span><button type="button" (click)="nextPage('final')" [disabled]="finalStandingPage + 1 >= finalStandingPageCount">다음</button></div> }
+          </section>
+        }
+        @if (bracketErrorMessage && bracketRounds.length === 0 && (!roundOne || roundOne.round.status !== 'CLOSED')) {
+          <p class="bracket-dependency" role="alert">{{ bracketErrorMessage }} <button type="button" (click)="refreshManagerBracket()" [disabled]="bracketLoading">대진 새로고침</button></p>
+        }
+        @if (noticeMessage) { <p class="manager-notice" role="status">{{ noticeMessage }}</p> }
+        @if (errorMessage) { <p class="manager-error" role="alert">{{ errorMessage }} <button type="button" (click)="refresh()" [disabled]="loading">현황 새로고침</button></p> }
+        @if (bracketRounds.length === 0 && finalStandings.length === 0) { <p class="empty-roster">토너먼트 대진이 아직 없습니다. 1라운드 화면에서 진출자를 확인해 주세요.</p> }
+        </div>
+      }
+    }
+  </section>
+</main>

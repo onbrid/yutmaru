@@ -1,0 +1,243 @@
+<div class="tournament-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="윷마루 처음으로"><span class="brand-mark">윷</span><span>윷마루</span></a>
+    <span class="mode-badge"><i></i> 척사대회</span>
+  </header>
+
+  <main class="application-layout">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="live-dot"></span> YUT TOURNAMENT</div>
+      <h1 id="page-title">함께 겨룰<br><em>척사대회</em>에<br>참가해요.</h1>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 290" role="presentation">
+          <rect x="22" y="18" width="316" height="254" rx="34" fill="#f1ede3" stroke="#ded4c2" stroke-width="4"/>
+          <path d="M86 72h188v146H86zM86 72l188 146M274 72 86 218" fill="none" stroke="#c8bda8" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#fffdf8" stroke="#d2c7b3" stroke-width="5"><circle cx="86" cy="72" r="15"/><circle cx="180" cy="72" r="14"/><circle cx="274" cy="72" r="15"/><circle cx="274" cy="145" r="14"/><circle cx="274" cy="218" r="15"/><circle cx="180" cy="218" r="14"/><circle cx="86" cy="218" r="15"/><circle cx="86" cy="145" r="14"/><circle cx="180" cy="145" r="18" fill="#e5dbc7"/></g>
+          <g transform="translate(180 145) rotate(-28)"><rect x="-77" y="-12" width="154" height="24" rx="12" fill="#c5a374" stroke="#97764c" stroke-width="2"/><path d="M-45-5l10 10m0-10L-45 5M-7-5L3 5m0-10L-7 5M32-5L42 5m0-10L32 5" stroke="#59432c" stroke-width="4" stroke-linecap="round"/></g>
+          <g transform="translate(191 151) rotate(36)"><rect x="-66" y="-10" width="132" height="20" rx="10" fill="#ddc69f" stroke="#a58961" stroke-width="2"/></g>
+          <circle cx="284" cy="69" r="12" fill="#cb6953" stroke="#fffdf8" stroke-width="4"/><path d="M279 69h10m-5-5v10" stroke="white" stroke-width="2"/>
+        </svg>
+        <div class="art-caption"><span>✳</span><b>신청부터 대진까지<br>한 화면에서 확인해요</b></div>
+      </div>
+    </section>
+
+    <section class="application-card" aria-labelledby="tournament-title">
+      <div class="card-top"><div class="eyebrow">OPEN TO PLAY <span>참가 신청</span></div><div class="round-mark" aria-hidden="true">✳</div></div>
+
+      @if (loading && !tournament) {
+        <div class="state-panel" role="status"><span class="state-icon">⌛</span><h2>대회 정보를 불러오고 있어요</h2><p>잠시만 기다려 주세요.</p></div>
+      } @else if ((errorMessage || sharedCapabilityError) && !tournament) {
+        <div class="state-panel error-state" role="alert"><span class="state-icon">!</span><h2>{{ sharedCapabilityError ? '참가 코드를 확인해 주세요' : '대회 정보를 확인할 수 없어요' }}</h2><p>{{ sharedCapabilityError || errorMessage }}</p><button class="secondary-button" type="button" (click)="refresh()">다시 불러오기</button></div>
+      } @else if (tournament) {
+        <nav class="application-nav" aria-label="참가자 메뉴">
+          <button type="button" class="application-tab" [class.active]="activeView === 'application'" [attr.aria-pressed]="activeView === 'application'" (click)="setActiveView('application')">참가 신청</button>
+          <button type="button" class="application-tab" [class.active]="activeView === 'status'" [attr.aria-pressed]="activeView === 'status'" (click)="setActiveView('status')">내 신청</button>
+          <button type="button" class="application-tab" [class.active]="activeView === 'waiting'" [attr.aria-pressed]="activeView === 'waiting'" (click)="setActiveView('waiting')" [disabled]="!confirmedRegistrations.length">1라운드 대기</button>
+          <button type="button" class="application-tab" [class.active]="activeView === 'bracket'" [attr.aria-pressed]="activeView === 'bracket'" (click)="setActiveView('bracket')" [disabled]="!confirmedRegistrations.length">토너먼트 대진</button>
+        </nav>
+        <section class="application-view" [hidden]="activeView !== 'application'" aria-label="참가 신청">
+        <div class="title-row"><div><span class="eyebrow">TOURNAMENT</span><h2 id="tournament-title">{{ tournament.title }}</h2></div><span class="status-pill" [class.open]="canApply" [class.closed]="!canApply">{{ canApply ? '모집 중' : tournament.status === 'CANCELLED' ? '대회 취소' : '모집 종료' }}</span></div>
+
+        <div class="capacity-card" aria-label="현재 참가 현황">
+          <div class="capacity-heading"><strong>참가 현황</strong><span>{{ tournament.confirmedCount + tournament.pendingCount }} <i>/</i> {{ tournament.capacity }}명</span></div>
+          <div class="capacity-track" role="progressbar" [attr.aria-valuenow]="tournament.confirmedCount + tournament.pendingCount" [attr.aria-valuemin]="0" [attr.aria-valuemax]="tournament.capacity" [attr.aria-label]="'참가 신청 인원 ' + (tournament.confirmedCount + tournament.pendingCount) + '명, 정원 ' + tournament.capacity + '명'"><span [style.width.%]="((tournament.confirmedCount + tournament.pendingCount) / tournament.capacity) * 100"></span></div>
+          <div class="capacity-stats"><div><span class="stat-dot confirmed"></span><strong>{{ tournament.confirmedCount }}</strong><small>참가 확정</small></div><div><span class="stat-dot pending"></span><strong>{{ tournament.pendingCount }}</strong><small>승인 대기</small></div><div><span class="stat-dot seats"></span><strong>{{ openSeats }}</strong><small>남은 자리</small></div></div>
+        </div>
+
+        @if (tournament.rules; as rules) {
+          <section class="public-rules" aria-labelledby="public-rules-title"><h3 id="public-rules-title">대회 규칙</h3><ul><li>팀별 말 {{ rules.piecesPerTeam }}개</li><li>{{ rules.determineTeamOrder ? '경기 전 팀 순서를 정해요' : '팀 순서를 따로 정하지 않아요' }}</li><li>{{ rules.backDoEnabled ? '빽도를 사용해요' : '빽도를 사용하지 않아요' }}</li><li>{{ rules.noPiecesPolicy === 'PLACE_FIRST' ? '말이 없으면 첫 칸에 놓아요' : rules.noPiecesPolicy === 'SPEND_ONLY' ? '말이 없으면 윷 결과만 소비해요' : '말이 없으면 바깥길 마지막 칸에 놓아요' }}</li>@if (rules.backDoEnabled) { <li>{{ rules.startBackDoPolicy === 'FIRST_SQUARE' ? '출발점에서 빽도 시 첫 칸으로 이동해요' : '출발점에서 빽도 시 바깥길 마지막 칸으로 이동해요' }}</li> }</ul></section>
+        }
+
+        @if (tournament.status === 'CANCELLED') {
+          <div class="closed-banner cancelled" role="status"><span>✕</span><div><strong>대회가 취소됐어요</strong><small>새 참가 신청을 받을 수 없습니다.</small></div></div>
+        } @else if (manualClosure) {
+          <div class="closed-banner" role="status"><span>Ⅱ</span><div><strong>진행자가 모집을 마감했어요</strong><small>현재 참가 신청을 받지 않습니다.</small></div></div>
+        } @else if (fullClosure || openSeats === 0) {
+          <div class="closed-banner full" role="status"><span>✓</span><div><strong>참가 정원이 찼어요</strong><small>모집이 마감되어 신청할 수 없습니다.</small></div></div>
+        } @else {
+          @if (applicationNeedsReview) { <div class="closed-banner" role="status"><span>↻</span><div><strong>최신 상태를 확인해 주세요</strong><small>새로고침을 눌러 대회와 내 신청 상태를 확인할 수 있어요.</small></div><button type="button" (click)="refresh()" [disabled]="loading">상태 새로고침</button></div> } @else {
+          <form class="application-form" (ngSubmit)="apply()" #applicationForm="ngForm">
+            <label for="participant-name">참가자 이름 <span>1~20자</span></label>
+            <div class="input-row"><input id="participant-name" name="displayName" type="text" [(ngModel)]="displayName" [disabled]="applying" maxlength="80" autocomplete="name" placeholder="이름을 입력해 주세요" required aria-describedby="name-hint"><button class="primary-button" type="submit" [disabled]="applying || !applicationForm.valid">{{ applying ? '신청 중…' : activeCredentialId ? '신청 다시 확인' : '참가 신청' }} <span aria-hidden="true">↗</span></button></div>
+            <small id="name-hint">이름은 대회 진행자에게만 표시되며, 같은 기기에서 여러 명이 신청할 수 있어요.</small>
+          </form>
+          }
+        }
+
+        @if (noticeMessage) { <p class="notice-message" role="status">{{ noticeMessage }}</p> }
+        @if (sharedCapabilityError) { <div class="inline-error" role="alert">{{ sharedCapabilityError }}</div> }
+        @if (errorMessage && tournament) { <div class="inline-error" role="alert"><span>{{ errorMessage }}</span><button type="button" (click)="applicationNeedsReview ? refresh() : activeCredentialId ? retryApplication() : refresh()" [disabled]="loading">{{ applicationNeedsReview ? '대회 및 신청 상태 새로고침' : activeCredentialId ? '같은 신청 재시도' : '상태 다시 확인' }}</button></div> }
+
+
+        </section>
+
+        <section class="application-view" [hidden]="activeView !== 'status'" aria-label="내 신청 상태">
+        @if (registrations.length || recoveryPending || recoveryError) {
+          <section class="my-status" aria-labelledby="my-status-title">
+            <div class="section-heading"><span class="section-icon">♙</span><div><h3 id="my-status-title">내 참가 상태</h3><p>이 기기에 저장된 참가 신청</p></div><button class="refresh-button" type="button" (click)="refresh()" [disabled]="loading" aria-label="대회 및 참가 상태 새로고침">↻</button></div>
+            @if (recoveryPending) { <p class="recovery-line" role="status">저장된 신청 코드를 확인하고 있어요.</p> }
+            @for (item of pageItems(registrations, 'registrations'); track trackRegistration($index, item)) {
+              <article class="registration-row"><span class="person-mark">{{ item.registration.displayName.slice(0, 1) }}</span><div class="person-info"><strong>{{ item.registration.displayName }}</strong><small>참가 번호 {{ item.registration.participantNumber }}</small>@if (item.registration.status === 'REJECTED' && item.registration.rejectionReason) { <small class="rejection-reason">거절 사유 · {{ item.registration.rejectionReason }}</small> }</div><span class="registration-status" [class]="'registration-status ' + item.registration.status.toLowerCase()">{{ statusLabel(item.registration.status) }}</span></article>
+              <div class="participant-actions">
+                <button class="share-button" type="button" (click)="copyParticipantAccess(item)">다른 기기로 옮기기 <span aria-hidden="true">↗</span></button>
+                @if (item.registration.status === 'PENDING' || item.registration.status === 'CONFIRMED') {
+                  @if (withdrawalConfirmationId === item.credentialId) {
+                    <div class="withdraw-confirm" role="group" aria-label="참가 철회 확인"><span>참가 신청을 철회할까요?</span><button type="button" (click)="withdraw(item)" [disabled]="!!withdrawingCredentialId">{{ withdrawingCredentialId === item.credentialId ? '처리 중…' : '철회 확인' }}</button><button type="button" (click)="cancelWithdrawal()" [disabled]="!!withdrawingCredentialId">유지</button></div>
+                  } @else {
+                    <button class="withdraw-button" type="button" (click)="requestWithdrawal(item)" [disabled]="!!withdrawingCredentialId">참가 철회</button>
+                  }
+                }
+              </div>
+              @if (shareCredentialId === item.credentialId && shareLink) {
+                <div class="share-link-panel"><label [for]="'participant-share-link-' + item.credentialId">기기 이동 참가 링크</label><input #shareLinkInput [id]="'participant-share-link-' + item.credentialId" type="text" [value]="shareLink" readonly (focus)="shareLinkInput.select()" autocomplete="off" aria-describedby="participant-share-feedback"><p id="participant-share-feedback" class="share-feedback" role="status">{{ shareMessage }}</p></div>
+              }
+              @if (withdrawalFeedback[item.credentialId]; as feedback) { <p class="withdraw-feedback" [class.error]="feedback.kind === 'error'" [attr.role]="feedback.kind === 'error' ? 'alert' : 'status'">{{ feedback.message }} @if (feedback.kind === 'error') { <button type="button" (click)="refresh()" [disabled]="loading">상태 새로고침</button> }</p> }
+              @if (item.registration.status === 'REJECTED' && canApply) { <button class="reapply-button" type="button" (click)="beginReapplication(item)" [disabled]="applying">이 이름으로 다시 신청 <span>↗</span></button> }
+            }
+
+            @if (registrations.length > pageSize) {
+              <div class="application-pagination" aria-label="신청 목록 페이지 이동"><button type="button" (click)="changePage('registrations', -1)" [disabled]="currentPage('registrations', registrations) === 0">이전</button><span>{{ currentPage('registrations', registrations) + 1 }} / {{ pageCount(registrations) }}</span><button type="button" (click)="changePage('registrations', 1)" [disabled]="currentPage('registrations', registrations) + 1 >= pageCount(registrations)">다음</button></div>
+            }
+            <p class="credential-note">계정 없이 참가 코드를 가진 사람이 이 참가 상태를 관리할 수 있어요. 참가 링크는 신뢰할 수 있는 기기와 사람에게만 전달해 주세요.</p>
+            @if (recoveryError) { <p class="recovery-error" role="alert">{{ recoveryError }} <button type="button" (click)="refresh()" [disabled]="loading">다시 확인</button></p> }
+          </section>
+        } @else {
+          <section class="my-status" aria-labelledby="my-status-title">
+            <div class="section-heading"><span class="section-icon">♙</span><div><h3 id="my-status-title">내 참가 상태</h3><p>참가 코드가 이 기기에 저장되지 않았어요</p></div></div>
+            <p class="recovery-empty">이전에 참가 신청한 기기에서 참가 링크를 복사해 아래에 붙여 넣으면 이 기기에서도 참가 상태를 확인할 수 있어요.</p>
+          </section>
+        }
+        @if (!recoveryPending && (!registrations.length || recoveryError)) {
+          <form class="recovery-form" (ngSubmit)="restoreParticipantAccess()">
+            <label for="participant-recovery-link">참가 링크로 기기 연결</label>
+            <div class="recovery-input-row"><input id="participant-recovery-link" name="recoveryLink" type="text" [(ngModel)]="recoveryLink" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="복사한 참가 링크를 붙여 넣으세요" [disabled]="loading"><button class="secondary-button" type="submit" [disabled]="loading || !recoveryLink.trim()">링크 복원</button></div>
+            <small>원래 기기의 ‘내 신청’에서 ‘다른 기기로 옮기기’를 눌러 복사한 링크를 사용하세요. 참가 코드는 입력 후 저장되며 화면에는 남지 않습니다.</small>
+            @if (recoveryFeedback) { <p class="recovery-feedback" role="status">{{ recoveryFeedback }}</p> }
+            @if (recoveryError) { <p class="recovery-error" role="alert">{{ recoveryError }}</p> }
+          </form>
+        }
+        </section>
+
+        <section class="application-view application-height-frame" [hidden]="activeView !== 'waiting'" aria-label="1라운드 대기 공간">
+          @if (confirmedRegistrations.length) {
+              <section class="round-one-pool" aria-labelledby="round-one-title">
+                <div class="pool-heading"><div><span class="eyebrow">ROUND 01 · OPEN LEAGUE</span><h3 id="round-one-title">1라운드 대기 공간</h3></div><button class="refresh-button" type="button" (click)="loadWaitingPool()" [disabled]="waitingPoolLoading" aria-label="대기 현황 새로고침">↻</button></div>
+                @if (confirmedRegistrations.length > 1) {
+                  <label class="credential-picker" for="tournament-player">경기에 참가할 사람
+                    <select id="tournament-player" [ngModel]="selectedTournamentCredentialId" (ngModelChange)="selectTournamentCredential($event)" [ngModelOptions]="{standalone: true}" [disabled]="!!challengeBusyId || !!challengingRegistrationId || !!joiningChallengeId">
+                      @for (item of confirmedRegistrations; track item.credentialId) { <option [value]="item.credentialId">{{ item.registration.displayName }} · 참가 {{ item.registration.participantNumber }}번</option> }
+                    </select>
+                  </label>
+                }
+                @if (selectedTournamentParticipant; as selected) {
+                  <div class="round-score" aria-live="polite"><span class="score-avatar">{{ selected.registration.displayName.slice(0, 1) }}</span><div><strong>{{ selected.registration.displayName }}</strong><small>{{ roundParticipantStateLabel || '대기 현황 확인 중' }}</small></div><div class="wins-count"><b>{{ waitingPool?.me?.wins ?? '—' }}</b><small>승</small></div></div>
+                }
+                @if (waitingPoolLoading && !waitingPool) { <p class="pool-empty" role="status">참가자 대기 현황을 불러오고 있어요.</p> }
+                @if (waitingPool; as pool) {
+
+                  <nav class="application-subnav" aria-label="1라운드 대기 분류">
+                    <button type="button" class="application-subtab" [class.active]="waitingCategory === 'active'" [attr.aria-pressed]="waitingCategory === 'active'" (click)="setWaitingCategory('active')">진행 중 <span>{{ pool.activeChallenges.length }}</span></button>
+                    <button type="button" class="application-subtab" [class.active]="waitingCategory === 'incoming'" [attr.aria-pressed]="waitingCategory === 'incoming'" (click)="setWaitingCategory('incoming')">받은 신청 <span>{{ pool.incomingChallenges.length }}</span></button>
+                    <button type="button" class="application-subtab" [class.active]="waitingCategory === 'outgoing'" [attr.aria-pressed]="waitingCategory === 'outgoing'" (click)="setWaitingCategory('outgoing')">보낸 신청 <span>{{ pool.outgoingChallenges.length }}</span></button>
+                    <button type="button" class="application-subtab" [class.active]="waitingCategory === 'opponents'" [attr.aria-pressed]="waitingCategory === 'opponents'" (click)="setWaitingCategory('opponents')">상대 찾기 <span>{{ pool.opponents.length }}</span></button>
+                  </nav>
+                  <section class="application-subview" [hidden]="waitingCategory !== 'active'" aria-label="진행 중">
+                  @if (pool.activeChallenges.length) {
+                    <div class="challenge-group active-group"><h4>진행 중인 대전 <span>{{ pool.activeChallenges.length }}</span></h4>
+                      @for (challenge of pageItems(pool.activeChallenges, 'active'); track challenge.challengeId) { <article class="challenge-card active-challenge"><div class="challenge-person"><span class="opponent-mark">{{ challenge.otherParticipantName.slice(0, 1) }}</span><div><strong>{{ challenge.otherParticipantName }}</strong><small>참가 {{ challenge.otherParticipantNumber }}번 · {{ challenge.status === 'ACTIVE' ? '경기 진행 중' : '수락됨' }}</small></div></div><button class="enter-challenge" type="button" (click)="enterChallengeGame(challenge.challengeId)" [disabled]="!challenge.publicGameId || !!joiningChallengeId || !!challengeBusyId || !!challengingRegistrationId">{{ joiningChallengeId === challenge.challengeId ? '입장 확인 중…' : '경기 입장' }} <span aria-hidden="true">↗</span></button></article> }
+                    </div>
+                    @if (pool.activeChallenges.length > pageSize) { <div class="application-pagination" aria-label="목록 페이지 이동"><button type="button" (click)="changePage('active', -1)" [disabled]="currentPage('active', pool.activeChallenges) === 0">이전</button><span>{{ currentPage('active', pool.activeChallenges) + 1 }} / {{ pageCount(pool.activeChallenges) }}</span><button type="button" (click)="changePage('active', 1)" [disabled]="currentPage('active', pool.activeChallenges) + 1 >= pageCount(pool.activeChallenges)">다음</button></div> }
+                  }
+                    @if (!pool.activeChallenges.length) { <p class="pool-empty">현재 항목이 없어요.</p> }
+                  </section>
+                  <section class="application-subview" [hidden]="waitingCategory !== 'incoming'" aria-label="받은 신청">
+                  @if (pool.incomingChallenges.length) {
+                    <div class="challenge-group"><h4>받은 대전 신청 <span>{{ pool.incomingChallenges.length }}</span></h4>
+                      @for (challenge of pageItems(pool.incomingChallenges, 'incoming'); track challenge.challengeId) { <article class="challenge-card"><div class="challenge-person"><span class="opponent-mark">{{ challenge.otherParticipantName.slice(0, 1) }}</span><div><strong>{{ challenge.otherParticipantName }}</strong><small>참가 {{ challenge.otherParticipantNumber }}번 · {{ challengeExpiry(challenge.expiresAt) }}</small></div></div><div class="challenge-buttons"><button type="button" class="accept-challenge" (click)="respondToChallenge(challenge.challengeId, 'accept')" [disabled]="!!challengeBusyId || isChallengeExpired(challenge.expiresAt)">수락</button><button type="button" class="decline-challenge" (click)="respondToChallenge(challenge.challengeId, 'decline')" [disabled]="!!challengeBusyId">거절</button></div></article> }
+                    </div>
+                    @if (pool.incomingChallenges.length > pageSize) { <div class="application-pagination" aria-label="목록 페이지 이동"><button type="button" (click)="changePage('incoming', -1)" [disabled]="currentPage('incoming', pool.incomingChallenges) === 0">이전</button><span>{{ currentPage('incoming', pool.incomingChallenges) + 1 }} / {{ pageCount(pool.incomingChallenges) }}</span><button type="button" (click)="changePage('incoming', 1)" [disabled]="currentPage('incoming', pool.incomingChallenges) + 1 >= pageCount(pool.incomingChallenges)">다음</button></div> }
+                  }
+                    @if (!pool.incomingChallenges.length) { <p class="pool-empty">현재 항목이 없어요.</p> }
+                  </section>
+                  <section class="application-subview" [hidden]="waitingCategory !== 'outgoing'" aria-label="보낸 신청">
+                  @if (pool.outgoingChallenges.length) {
+                    <div class="challenge-group"><h4>보낸 대전 신청 <span>{{ pool.outgoingChallenges.length }}</span></h4>
+                      @for (challenge of pageItems(pool.outgoingChallenges, 'outgoing'); track challenge.challengeId) { <article class="challenge-card"><div class="challenge-person"><span class="opponent-mark">{{ challenge.otherParticipantName.slice(0, 1) }}</span><div><strong>{{ challenge.otherParticipantName }}</strong><small>참가 {{ challenge.otherParticipantNumber }}번 · {{ challengeExpiry(challenge.expiresAt) }}</small></div></div><button type="button" class="decline-challenge" (click)="respondToChallenge(challenge.challengeId, 'cancel')" [disabled]="!!challengeBusyId">신청 취소</button></article> }
+                    </div>
+                    @if (pool.outgoingChallenges.length > pageSize) { <div class="application-pagination" aria-label="목록 페이지 이동"><button type="button" (click)="changePage('outgoing', -1)" [disabled]="currentPage('outgoing', pool.outgoingChallenges) === 0">이전</button><span>{{ currentPage('outgoing', pool.outgoingChallenges) + 1 }} / {{ pageCount(pool.outgoingChallenges) }}</span><button type="button" (click)="changePage('outgoing', 1)" [disabled]="currentPage('outgoing', pool.outgoingChallenges) + 1 >= pageCount(pool.outgoingChallenges)">다음</button></div> }
+                  }
+                    @if (!pool.outgoingChallenges.length) { <p class="pool-empty">현재 항목이 없어요.</p> }
+                  </section>
+                  <section class="application-subview" [hidden]="waitingCategory !== 'opponents'" aria-label="상대 찾기">
+                  @if (pool.opponents.length) {
+                    <div class="challenge-group opponent-group"><h4>대전 상대 찾기 <span>{{ pool.opponents.length }}명</span></h4>
+                      @for (opponent of pageItems(pool.opponents, 'opponents'); track opponent.registrationId) { <article class="challenge-card opponent-card"><div class="challenge-person"><span class="opponent-mark">{{ opponent.displayName.slice(0, 1) }}</span><div><strong>{{ opponent.displayName }}</strong><small>참가 {{ opponent.participantNumber }}번 · {{ opponent.wins }}승 · 대기 중</small></div></div><button type="button" class="challenge-button" (click)="challenge(opponent)" [disabled]="!!challengingRegistrationId">{{ challengingRegistrationId === opponent.registrationId ? '신청 중…' : '대전 신청' }} <span>↗</span></button></article> }
+                    </div>
+                    @if (pool.opponents.length > pageSize) { <div class="application-pagination" aria-label="목록 페이지 이동"><button type="button" (click)="changePage('opponents', -1)" [disabled]="currentPage('opponents', pool.opponents) === 0">이전</button><span>{{ currentPage('opponents', pool.opponents) + 1 }} / {{ pageCount(pool.opponents) }}</span><button type="button" (click)="changePage('opponents', 1)" [disabled]="currentPage('opponents', pool.opponents) + 1 >= pageCount(pool.opponents)">다음</button></div> }
+                  }
+                    @if (!pool.opponents.length) { <p class="pool-empty">현재 항목이 없어요.</p> }
+                  </section>
+                }
+                @if (tournamentActionMessage) { <p class="pool-message" role="status">{{ tournamentActionMessage }}</p> }
+                @if (tournamentActionError) { <p class="pool-error" role="alert">{{ tournamentActionError }}</p> }
+              </section>
+          } @else { <p class="pool-empty">참가 확정 후 1라운드 대기 공간을 이용할 수 있어요.</p> }
+        </section>
+
+        <section class="application-view application-height-frame" [hidden]="activeView !== 'bracket'" aria-label="토너먼트 대진">
+          @if (confirmedRegistrations.length) {
+              <section class="knockout-bracket" aria-labelledby="knockout-title">
+                <div class="pool-heading"><div><span class="eyebrow">KNOCKOUT · SAVED BRACKET</span><h3 id="knockout-title">토너먼트 대진</h3></div><button class="refresh-button" type="button" (click)="loadBracket()" [disabled]="bracketLoading" aria-label="토너먼트 대진 새로고침">↻</button></div>
+                @if (bracketSnapshot; as bracketChoices) {
+                  <nav class="application-subnav bracket-subnav" aria-label="대진 보기 선택">
+                    @if ((bracketChoices.finalStandings ?? []).length) { <button type="button" class="application-subtab" [class.active]="selectedBracketView === 'final'" [attr.aria-pressed]="selectedBracketView === 'final'" (click)="selectBracketView('final')">최종 결과</button> }
+                    @for (roundChoice of bracketChoices.rounds; track roundChoice.roundNo) { <button type="button" class="application-subtab" [class.active]="selectedBracketView === roundChoice.roundNo" [attr.aria-pressed]="selectedBracketView === roundChoice.roundNo" (click)="selectBracketView(roundChoice.roundNo)">{{ roundChoice.roundNo }}라운드</button> }
+                  </nav>
+                }
+                  <section class="application-subview" [hidden]="selectedBracketView !== 'final'" aria-label="최종 결과">
+                @if (finalStandings.length) {
+                  <section class="bracket-round final-standings" aria-labelledby="participant-final-standings-title">
+                    <h4 id="participant-final-standings-title"><span>최종 결과</span></h4>
+                    <div class="bracket-matches">
+                      @for (standing of pageItems(finalStandings, 'standings'); track standing.registrationId) {
+                        <article class="bracket-match final-standing">
+                          <div class="bracket-duel"><span>{{ standing.participantNumber }}번 · {{ standing.displayName }}</span><b>{{ standing.finalRank !== null ? standing.finalRank + '위' : '' }}</b></div>
+                          @if (standing.finalRank === null) { <div class="bracket-match-footer"><span class="bracket-state">{{ finalStandingSummary(standing) }}</span></div> }
+                        </article>
+                      }
+                    </div>
+                    @if (finalStandings.length > pageSize) { <div class="application-pagination" aria-label="최종 결과 페이지 이동"><button type="button" (click)="changePage('standings', -1)" [disabled]="currentPage('standings', finalStandings) === 0">이전</button><span>{{ currentPage('standings', finalStandings) + 1 }} / {{ pageCount(finalStandings) }}</span><button type="button" (click)="changePage('standings', 1)" [disabled]="currentPage('standings', finalStandings) + 1 >= pageCount(finalStandings)">다음</button></div> }
+                  </section>
+                }
+                  </section>
+                @if (bracketLoading && !bracketSnapshot) { <p class="pool-empty" role="status">저장된 대진을 불러오고 있어요.</p> }
+                @if (bracketError) { <p class="pool-error" role="alert">{{ bracketError }} <button type="button" (click)="loadBracket()" [disabled]="bracketLoading">다시 불러오기</button></p> }
+                @if (bracketSnapshot; as bracket) {
+                  @if (bracket.rounds.length) {
+                    @if (selectedBracketRound; as round) {
+                    <section class="application-subview" [hidden]="selectedBracketView !== round.roundNo" [attr.aria-label]="round.roundNo + '라운드 대진 보기'">
+                    <section class="bracket-round" [attr.aria-label]="round.roundNo + '라운드 대진'">
+                      <h4><span>{{ round.roundNo }}라운드</span><small>{{ round.type === 'SEMIFINAL' ? '준결승' : round.type === 'FINAL' ? '결승' : round.type === 'THIRD_PLACE' ? '3·4위전' : '토너먼트' }}</small></h4>
+                      <div class="bracket-matches">
+                        @for (match of pageItems(round.matches, 'matches-' + round.roundNo); track match.matchId) {
+                          <article class="bracket-match" [class.my-match]="isMyActiveBracketMatch(match)">
+                            <div class="bracket-duel"><span [class.winner]="match.winnerRegistrationId === match.participantARegistrationId">{{ matchParticipantName(round, match.participantARegistrationId) }}</span><b>VS</b><span [class.winner]="match.winnerRegistrationId === match.participantBRegistrationId">{{ matchParticipantName(round, match.participantBRegistrationId) }}</span></div>
+                            <div class="bracket-match-footer"><span class="bracket-state" [class.active]="match.status === 'ACTIVE'" [class.advanced]="match.status === 'BYE' || match.status === 'COMPLETED'">{{ bracketMatchState(match) }}</span>@if (isMyActiveBracketMatch(match)) { <button class="enter-challenge" type="button" (click)="enterBracketGame(round.roundNo, match)" [disabled]="!!joiningBracketMatchId || !!joiningChallengeId">{{ joiningBracketMatchId === match.matchId ? '입장 확인 중…' : '경기 입장' }} <span aria-hidden="true">↗</span></button> }</div>
+                          </article>
+                        }
+                      </div>
+                      @if (round.matches.length > pageSize) { <div class="application-pagination" aria-label="대진 경기 페이지 이동"><button type="button" (click)="changePage('matches-' + round.roundNo, -1)" [disabled]="currentPage('matches-' + round.roundNo, round.matches) === 0">이전</button><span>{{ currentPage('matches-' + round.roundNo, round.matches) + 1 }} / {{ pageCount(round.matches) }}</span><button type="button" (click)="changePage('matches-' + round.roundNo, 1)" [disabled]="currentPage('matches-' + round.roundNo, round.matches) + 1 >= pageCount(round.matches)">다음</button></div> }
+                    </section>
+                    </section>
+                    }
+                  } @else if (!bracketLoading && !bracketError) { <p class="pool-empty">아직 토너먼트 대진이 만들어지지 않았어요.</p> }
+                } @else if (!bracketLoading && !bracketError) { <p class="pool-empty">아직 토너먼트 대진이 만들어지지 않았어요.</p> }
+              </section>
+          } @else { <p class="pool-empty">참가 확정 후 토너먼트 대진을 확인할 수 있어요.</p> }
+        </section>
+        <footer class="card-footer"><span>✳</span><p>참가 신청 후 결과를 확인할 수 있도록<br><b>이 기기에서 다시 접속해 주세요.</b></p></footer>
+        <p class="privacy-notice">개인정보 안내 · 입력한 이름은 대회 진행자에게 표시됩니다. 참가 상태 확인용 코드는 이 기기의 브라우저에 저장됩니다.</p>
+      }
+    </section>
+  </main>
+</div>

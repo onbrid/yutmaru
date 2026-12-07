@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+**/node_modules
+**/target
+**/dist
+**/.angular
+**/*.log

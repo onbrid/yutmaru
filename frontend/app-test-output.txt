@@ -1,0 +1,505 @@
+> Building...
+√ Building...
+Initial chunk files       | Names                  |  Raw size
+spec-app-app.component.js | spec-app-app.component | 988.67 kB | 
+chunk-22KG2LA7.js         | -                      |   6.24 kB | 
+init-testbed.js           | init-testbed           |   1.27 kB | 
+styles.css                | styles                 | 985 bytes | 
+vitest-mock-patch.js      | vitest-mock-patch      | 974 bytes | 
+polyfills.js              | polyfills              | 121 bytes | 
+
+                          | Initial total          | 998.26 kB
+
+Application bundle generation complete. [25.253 seconds] - 2026-12-05T07:44:21.489Z
+
+
+ RUN  v4.1.12 C:/GITHUB/ONBRID_GAME/yutmaru/frontend
+
+stderr | src/app/app.component.spec.ts > AppComponent zoneless server responses > renders the game screen after an asynchronous create response
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/app/app.component.spec.ts > AppComponent zoneless server responses > renders an asynchronous create error and clears the loading state
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent zoneless server responses > renders the game screen after an asynchronous create response 2314ms
+   → expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain 'SERVER_PLAYER'
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > starts with two teams, adds through four, and never adds a fifth
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent zoneless server responses > renders an asynchronous create error and clears the loading state 546ms
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > removes added teams but keeps the minimum of two
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > starts with two teams, adds through four, and never adds a fifth 333ms
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > enforces one to eight participants per team through the screen controls
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > removes added teams but keeps the minimum of two 236ms
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > rejects more than four teams or names longer than twelve characters before creating a game
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > enforces one to eight participants per team through the screen controls 210ms
+   → button not found: 청팀 참가자 추가
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > blocks blank team names and participant names through the rendered inputs
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > rejects more than four teams or names longer than twelve characters before creating a game 246ms
+   → the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > trims DOM input values and submits the selected common piece count from the screen
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > blocks blank team names and participant names through the rendered inputs 200ms
+   → input not found: 팀 3 참가자 1
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > shows the server-confirmed team order before exposing the first match throw
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > trims DOM input values and submits the selected common piece count from the screen 189ms
+   → input not found:  청팀  참가자 1
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > announces the active team correctly when the first ordered team is team three or four
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > shows the server-confirmed team order before exposing the first match throw 171ms
+   → expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '본경기 순서'
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > requires the displayed participant to confirm ready before the first order toss and again after handoff
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > announces the active team correctly when the first ordered team is team three or four 202ms
+stderr | src/app/app.component.spec.ts > AppComponent team setup interactions > runs the first ordinary throw, result selection, candidate and move after team order
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > requires the displayed participant to confirm ready before the first order toss and again after handoff 151ms
+   → expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '다음 참가자 · 민수'
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > applies a newer server version on the polling interval
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > runs the first ordinary throw, result selection, candidate and move after team order 165ms
+   → Cannot read properties of null (reading 'click')
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > loads and highlights move candidates when another device has selected a result
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > applies a newer server version on the polling interval 208ms
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > refreshes after remote movement invalidates a move-candidate request
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > loads and highlights move candidates when another device has selected a result 243ms
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > refreshes the shared game and clears stale move choices after a version conflict
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > refreshes after remote movement invalidates a move-candidate request 264ms
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > applies a remote move and clears this device's stale destination choice
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > refreshes the shared game and clears stale move choices after a version conflict 268ms
+stderr | src/app/app.component.spec.ts > AppComponent online state refresh > stops polling when the component is destroyed
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > applies a remote move and clears this device's stale destination choice 266ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > prioritizes a valid tournament game route and consumes an already-finished game result
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent online state refresh > stops polling when the component is destroyed 239ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes the result when the game becomes finished in a server poll
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > prioritizes a valid tournament game route and consumes an already-finished game result 245ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows a recoverable error when local participant credentials are missing after a finished game
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes the result when the game becomes finished in a server poll 248ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows result-consumption failure and retries safely, then returns without game context
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows a recoverable error when local participant credentials are missing after a finished game 207ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes an already-finished bracket result and returns with all bracket context removed
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows result-consumption failure and retries safely, then returns without game context 210ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes a bracket result after polling observes the game finish
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes an already-finished bracket result and returns with all bracket context removed 226ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows missing local capability and rejects mixed or incomplete game contexts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > consumes a bracket result after polling observes the game finish 234ms
+stderr | src/app/app.component.spec.ts > AppComponent tournament challenge game flow > retries a failed bracket result consumption
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > shows missing local capability and rejects mixed or incomplete game contexts 282ms
+stderr | src/app/app.component.spec.ts > AppComponent multi-team board identity > renders three distinct team colors and a legend entry for each team
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ |yutmaru| src/app/app.component.spec.ts > AppComponent tournament challenge game flow > retries a failed bracket result consumption 289ms
+stderr | src/app/app.component.spec.ts > AppComponent multi-team board identity > renders a distinct fourth team color and includes all four teams in the legend
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > renders three distinct team colors and a legend entry for each team 238ms
+   → expected null not to be null
+stderr | src/app/app.component.spec.ts > AppComponent multi-team board identity > shows an unambiguous turn marker for each team color
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > renders a distinct fourth team color and includes all four teams in the legend 187ms
+   → expected null not to be null
+stderr | src/app/app.component.spec.ts > AppComponent bonus throw selection timing > keeps all pending results hidden until the YUT/YUT/GAE bonus chain ends
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > shows an unambiguous turn marker for each team color 341ms
+   → expected undefined to be '청' // Object.is equality
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > highlights a legal board destination and commits immediately on click
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent bonus throw selection timing > keeps all pending results hidden until the YUT/YUT/GAE bonus chain ends 136ms
+   → expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '추가 던지기를 마치면 결과를 고를 수 있어요'
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > highlights a legal board destination and commits immediately on click
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+    at Proxy.<anonymous> (file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/expect/dist/index.js:1319:15)
+    at Proxy.<anonymous> (file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/expect/dist/index.js:1156:15)
+    at Proxy.methodWrapper (file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/chai/index.js:1737:25)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:822:65
+    at Generator.next (<anonymous>)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:119:61
+    at new ZoneAwarePromise (C:\GITHUB\ONBRID_GAME\yutmaru\frontend\node_modules\zone.js\fesm2015\zone.js:2701:25)
+    at __async (C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:103:10)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:815:90
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > commits the highlighted destination with Enter
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > highlights a legal board destination and commits immediately on click 127ms
+   → the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > commits the highlighted destination with Enter
+AssertionError: expected null to be truthy
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:846:25
+    at Generator.next (<anonymous>)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:119:61
+    at new ZoneAwarePromise (C:\GITHUB\ONBRID_GAME\yutmaru\frontend\node_modules\zone.js\fesm2015\zone.js:2701:25)
+    at __async (C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:103:10)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:838:67
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new ZoneAwarePromise (C:\GITHUB\ONBRID_GAME\yutmaru\frontend\node_modules\zone.js\fesm2015\zone.js:2701:25) {
+  actual: null,
+  expected: true,
+  showDiff: true,
+  operator: 'strictEqual'
+}
+
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > offers only same-destination departure choices and commits selected stacked representative immediately
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > commits the highlighted destination with Enter 130ms
+   → expected null to be truthy
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > automatically selects the first candidate when duplicate destinations are all waiting pieces
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > offers only same-destination departure choices and commits selected stacked representative immediately 126ms
+   → Cannot read properties of null (reading 'dispatchEvent')
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > automatically selects the first candidate when duplicate destinations are all waiting pieces
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:890:72
+    at Generator.next (<anonymous>)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:119:61
+    at new ZoneAwarePromise (C:\GITHUB\ONBRID_GAME\yutmaru\frontend\node_modules\zone.js\fesm2015\zone.js:2701:25)
+    at __async (C:/GITHUB/ONBRID_GAME/yutmaru/frontend/chunk-22KG2LA7.js:103:10)
+    at C:/GITHUB/ONBRID_GAME/yutmaru/frontend/src/app/app.component.spec.ts:879:113
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///C:/GITHUB/ONBRID_GAME/yutmaru/frontend/node_modules/vitest/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new ZoneAwarePromise (C:\GITHUB\ONBRID_GAME\yutmaru\frontend\node_modules\zone.js\fesm2015\zone.js:2701:25)
+
+stderr | src/app/app.component.spec.ts > AppComponent move candidate confirmation > shows accessible stack counts and separates waiting pieces from finished pieces
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > automatically selects the first candidate when duplicate destinations are all waiting pieces 150ms
+   → Cannot read properties of null (reading 'dispatchEvent')
+ × |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > shows accessible stack counts and separates waiting pieces from finished pieces 286ms
+   → the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent zoneless server responses > renders the game screen after an asynchronous create response
+AssertionError: expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain 'SERVER_PLAYER'
+
+Expected: "SERVER_PLAYER"
+Received: "윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이 마감됐어요경기가 시작되어 새 참가자를 받을 수 없습니다.모든 자리가 찼어요방장에게 문의해 새 경기 링크를 받아 주세요."
+
+ ❯ src/app/app.component.spec.ts:64:47
+     62|     fixture.detectChanges();
+     63|
+     64|     expect(fixture.nativeElement.textContent).toContain('SERVER_PLAYER…
+       |                                               ^
+     65|     expect(fixture.nativeElement.textContent).toContain('순서 정하기 던지기');
+     66|     expect(fixture.nativeElement.textContent).toContain('청팀');
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > enforces one to eight participants per team through the screen controls
+Error: button not found: 청팀 참가자 추가
+ ❯ button src/app/app.component.spec.ts:113:23
+    111|     const found = [...fixture.nativeElement.querySelectorAll('button')]
+    112|       .find((element: HTMLButtonElement) => element.getAttribute('aria…
+    113|     if (!found) throw new Error(`button not found: ${label}`);
+       |                       ^
+    114|     return found as HTMLButtonElement;
+    115|   };
+ ❯ src/app/app.component.spec.ts:149:45
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > rejects more than four teams or names longer than twelve characters before creating a game
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/app.component.spec.ts:163:80
+    161|     fixture.componentInstance.participants[0] = [];
+    162|     startFromScreen();
+    163|     expect(fixture.nativeElement.querySelector('[role="alert"]')?.text…
+       |                                                                                ^
+    164|     expect(createGame).not.toHaveBeenCalled();
+    165|
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > blocks blank team names and participant names through the rendered inputs
+Error: input not found: 팀 3 참가자 1
+ ❯ input src/app/app.component.spec.ts:118:23
+    116|   const input = (label: string, value: string): void => {
+    117|     const found = fixture.nativeElement.querySelector(`input[aria-labe…
+    118|     if (!found) throw new Error(`input not found: ${label}`);
+       |                       ^
+    119|     found.value = value;
+    120|     found.dispatchEvent(new Event('input', { bubbles: true }));
+ ❯ src/app/app.component.spec.ts:188:5
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > trims DOM input values and submits the selected common piece count from the screen
+Error: input not found:  청팀  참가자 1
+ ❯ input src/app/app.component.spec.ts:118:23
+    116|   const input = (label: string, value: string): void => {
+    117|     const found = fixture.nativeElement.querySelector(`input[aria-labe…
+    118|     if (!found) throw new Error(`input not found: ${label}`);
+       |                       ^
+    119|     found.value = value;
+    120|     found.dispatchEvent(new Event('input', { bubbles: true }));
+ ❯ src/app/app.component.spec.ts:205:5
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > shows the server-confirmed team order before exposing the first match throw
+AssertionError: expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '본경기 순서'
+
+Expected: "본경기 순서"
+Received: "윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이 마감됐어요경기가 시작되어 새 참가자를 받을 수 없습니다.모든 자리가 찼어요방장에게 문의해 새 경기 링크를 받아 주세요."
+
+ ❯ src/app/app.component.spec.ts:246:47
+    244|     refresh();
+    245|
+    246|     expect(fixture.nativeElement.textContent).toContain('본경기 순서');
+       |                                               ^
+    247|     expect(fixture.nativeElement.textContent.indexOf('홍팀')).toBeLessTh…
+    248|     const continueButton = [...fixture.nativeElement.querySelectorAll(…
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > requires the displayed participant to confirm ready before the first order toss and again after handoff
+AssertionError: expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '다음 참가자 · 민수'
+
+Expected: "다음 참가자 · 민수"
+Received: "윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이 마감됐어요경기가 시작되어 새 참가자를 받을 수 없습니다.모든 자리가 찼어요방장에게 문의해 새 경기 링크를 받아 주세요."
+
+ ❯ src/app/app.component.spec.ts:288:47
+    286|
+    287|     fixture.componentInstance.startGame(); refresh();
+    288|     expect(fixture.nativeElement.textContent).toContain('다음 참가자 · 민수');
+       |                                               ^
+    289|     const toss = () => [...fixture.nativeElement.querySelectorAll('.th…
+    290|     expect(toss().disabled).toBe(true);
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent team setup interactions > runs the first ordinary throw, result selection, candidate and move after team order
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ src/app/app.component.spec.ts:323:64
+    321|
+    322|     startFromScreen();
+    323|     (fixture.nativeElement.querySelector('.ready-prompt button') as HT…
+       |                                                                ^
+    324|     (fixture.nativeElement.querySelector('.team-order-actions .throw-b…
+    325|     [...fixture.nativeElement.querySelectorAll('button')]
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > renders three distinct team colors and a legend entry for each team
+AssertionError: expected null not to be null
+ ❯ src/app/app.component.spec.ts:682:52
+    680|     renderTeamCount(3);
+    681|     const board = fixture.nativeElement;
+    682|     expect(board.querySelector('.piece-blue')).not.toBeNull();
+       |                                                    ^
+    683|     expect(board.querySelector('.piece-red')).not.toBeNull();
+    684|     expect(board.querySelector('.piece-green')).not.toBeNull();
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > renders a distinct fourth team color and includes all four teams in the legend
+AssertionError: expected null not to be null
+ ❯ src/app/app.component.spec.ts:693:52
+    691|     renderTeamCount(4);
+    692|     const board = fixture.nativeElement;
+    693|     expect(board.querySelector('.piece-gold')).not.toBeNull();
+       |                                                    ^
+    694|     expect(board.querySelector('.marker-gold')).not.toBeNull();
+    695|     expect([...board.querySelectorAll('.board-legend > span')].map((en…
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent multi-team board identity > shows an unambiguous turn marker for each team color
+AssertionError: expected undefined to be '청' // Object.is equality
+
+- Expected:
+"청"
+
++ Received:
+undefined
+
+ ❯ src/app/app.component.spec.ts:710:87
+    708|       fixture.componentInstance.game = { ...state, currentTeamId: team…
+    709|       fixture.detectChanges();
+    710|       expect(fixture.nativeElement.querySelector('.turn-marker')?.text…
+       |                                                                                       ^
+    711|       expect(fixture.nativeElement.querySelector('.turn-marker')?.getA…
+    712|       fixture.destroy();
+ ❯ src/app/app.component.spec.ts:706:17
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent bonus throw selection timing > keeps all pending results hidden until the YUT/YUT/GAE bonus chain ends
+AssertionError: expected '윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이…' to contain '추가 던지기를 마치면 결과를 고를 수 있어요'
+
+Expected: "추가 던지기를 마치면 결과를 고를 수 있어요"
+Received: "윷윷마루 서버 연결우리끼리 한 판 ENTRY CLOSED참가 신청이 마감됐어요경기가 시작되어 새 참가자를 받을 수 없습니다.모든 자리가 찼어요방장에게 문의해 새 경기 링크를 받아 주세요."
+
+ ❯ src/app/app.component.spec.ts:753:47
+    751|     fixture.detectChanges();
+    752|     expect(fixture.nativeElement.querySelectorAll('.result-chip')).toH…
+    753|     expect(fixture.nativeElement.textContent).toContain('추가 던지기를 마치면 결…
+       |                                               ^
+    754|     fixture.componentInstance.chooseResult('YUT');
+    755|     expect(api.selectResult).not.toHaveBeenCalled();
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > highlights a legal board destination and commits immediately on click
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/app.component.spec.ts:822:65
+    820|     api.move = vi.fn(() => moveResponse.asObservable());
+    821|     fixture.detectChanges();
+    822|     expect(view.querySelector('.pending-summary')?.textContent).toCont…
+       |                                                                 ^
+    823|     const destination = view.querySelector('.board g[role="button"][da…
+    824|     expect(destination).toBeTruthy();
+ ❯ chunk-22KG2LA7.js:119:61
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ __async chunk-22KG2LA7.js:103:10
+ ❯ src/app/app.component.spec.ts:815:90
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > commits the highlighted destination with Enter
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/app/app.component.spec.ts:846:25
+    844|     fixture.detectChanges();
+    845|     const destination = view.querySelector('.board g[role="button"][da…
+    846|     expect(destination).toBeTruthy();
+       |                         ^
+    847|
+    848|     destination.dispatchEvent(new KeyboardEvent('keydown', { key: 'Ent…
+ ❯ chunk-22KG2LA7.js:119:61
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ __async chunk-22KG2LA7.js:103:10
+ ❯ src/app/app.component.spec.ts:838:67
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > offers only same-destination departure choices and commits selected stacked representative immediately
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ src/app/app.component.spec.ts:865:72
+    863|     const afterMove: GameState = { ...component.game!, turnStage: 'SEL…
+    864|     api.move = vi.fn(() => of(afterMove));
+    865|     (view.querySelector('.board g[role="button"][data-destination="4"]…
+       |                                                                        ^
+    866|       .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    867|     fixture.detectChanges();
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > automatically selects the first candidate when duplicate destinations are all waiting pieces
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ src/app/app.component.spec.ts:890:72
+    888|     api.move = vi.fn(() => moveResponse.asObservable());
+    889|     fixture.detectChanges();
+    890|     (view.querySelector('.board g[role="button"][data-destination="2"]…
+       |                                                                        ^
+    891|       .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    892|     expect(api.move).toHaveBeenCalledWith('move-ui', { pieceId: 'T1-P1…
+ ❯ chunk-22KG2LA7.js:119:61
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+ ❯ __async chunk-22KG2LA7.js:103:10
+ ❯ src/app/app.component.spec.ts:879:113
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  |yutmaru| src/app/app.component.spec.ts > AppComponent move candidate confirmation > shows accessible stack counts and separates waiting pieces from finished pieces
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/app.component.spec.ts:922:47
+    920|
+    921|     const stack = view.querySelector('.piece-blue[aria-label*="묶음"]');
+    922|     expect(stack?.getAttribute('aria-label')).toContain('2개 업힌 말 묶음');
+       |                                               ^
+    923|     expect(view.querySelector('.stack-count')?.textContent).toBe('2');
+    924|     const waiting = view.querySelector('.piece-state-group[aria-label=…
+ ❯ new ZoneAwarePromise node_modules/zone.js/fesm2015/zone.js:2701:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 18 passed (35)
+   Start at  16:44:25
+   Duration  17.35s (transform 1.52s, setup 1.40s, import 1.89s, tests 10.12s, environment 2.91s)
+

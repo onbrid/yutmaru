@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f3ed;
+  --paper-deep: #eee9df;
+  --ink: #262920;
+  --muted: #85877d;
+  --line: #e5e0d6;
+  --forest: #253b2d;
+  --forest-light: #37543f;
+  --blue: #607f9d;
+  --blue-soft: #e6edf2;
+  --red: #bd6855;
+  --red-soft: #f5e8e3;
+  --serif: 'Gowun Batang', 'Batang', serif;
+  --sans: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+  --mono: 'DM Mono', monospace;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #a8bda8; outline-offset: 3px; }
+::selection { background: #cdd9ca; }

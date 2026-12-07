@@ -1,0 +1,2 @@
+$ErrorActionPreference = 'Stop'
+throw 'This project uses one schema for test and production. The TEST-only runner is retired. Use .\migrate-shared-rds.ps1 -ConfirmSharedProduction only under the explicit shared-schema approval.'
